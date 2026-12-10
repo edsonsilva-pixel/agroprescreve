@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Dashboard Agronômico - Versão V43 Diretrizes Compactas & Nomes Completos</title>
+  <title>Terra Fértil • Consultoria Técnica &amp; Prescrição</title>
   
   <!-- Configurações PWA / Aplicativo de Celular -->
-  <meta name="theme-color" content="#065f46">
+  <meta name="theme-color" content="#0b1120">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,8 +20,32 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .ent-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .table-container::-webkit-scrollbar { width: 6px; height: 6px; }
+    .table-container::-webkit-scrollbar-track { background: #f8fafc; }
+    .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .table-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .nav-item-active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.03) 100%);
+      border-left: 3px solid #10b981;
+      color: #ffffff;
+    }
+
     .badge-btn.active-badge {
       box-shadow: 0 0 0 2px #059669;
       font-weight: 700;
@@ -34,24 +58,12 @@
       transform: scale(1.05);
     }
 
-    /* =========================================================================
-       MODO RESPONSIVO INTELIGENTE: TABELA LARGA NO PC & CARTÕES NO CELULAR
-       ========================================================================= */
     @media (max-width: 768px) {
-      /* Oculta colgroup e cabeçalho horizontal que espremem o texto no smartphone */
-      table colgroup {
-        display: none !important;
-      }
-      table thead {
-        display: none !important;
-      }
-      table, table tbody {
-        display: block !important;
-        width: 100% !important;
-      }
+      #secao-tabela table colgroup { display: none !important; }
+      #secao-tabela table thead { display: none !important; }
+      #secao-tabela table, #secao-tabela table tbody { display: block !important; width: 100% !important; }
 
-      /* Transforma cada defensivo num Cartão Completo, sem cortar palavras */
-      table tr {
+      #secao-tabela table tr {
         display: block !important;
         background: #ffffff !important;
         border: 1px solid #e2e8f0 !important;
@@ -61,7 +73,7 @@
         box-shadow: 0 2px 5px -1px rgba(0, 0, 0, 0.06) !important;
       }
 
-      table td {
+      #secao-tabela table td {
         display: flex !important;
         justify-content: space-between !important;
         align-items: flex-start !important;
@@ -74,14 +86,13 @@
         word-break: break-word !important;
       }
 
-      table td:last-child {
+      #secao-tabela table td:last-child {
         border-bottom: none !important;
         padding-top: 0.6rem !important;
         justify-content: flex-end !important;
       }
 
-      /* Rótulo à esquerda de cada dado dentro do cartão móvel */
-      table td::before {
+      #secao-tabela table td::before {
         content: attr(data-label);
         font-weight: 700;
         color: #475569;
@@ -93,16 +104,17 @@
         flex-shrink: 0;
       }
     }
-  
+
     /* Modo Escuro / Noturno / Alto Contraste */
     body.dark-mode {
-      background-color: #0b1320 !important;
+      background-color: #0b1120 !important;
       color: #f1f5f9 !important;
     }
+    body.dark-mode .ent-panel,
     body.dark-mode .bg-white {
-      background-color: #131e32 !important;
+      background-color: #111827 !important;
       color: #f1f5f9 !important;
-      border-color: #1e293b !important;
+      border-color: #1f2937 !important;
     }
     body.dark-mode .bg-slate-50,
     body.dark-mode .bg-slate-50\/50,
@@ -136,8 +148,8 @@
       border-color: #1e293b !important;
     }
     body.dark-mode tr {
-      background: #131e32 !important;
-      border-color: #1e293b !important;
+      background: #111827 !important;
+      border-color: #1f2937 !important;
     }
     body.dark-mode .cultura-btn {
       background-color: #1e293b !important;
@@ -149,388 +161,475 @@
       color: #ffffff !important;
       border-color: #047857 !important;
     }
-
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex bg-slate-50 text-slate-900">
 
-  <!-- Header -->
-  <header class="bg-emerald-800 text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-6 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3">
-      <div class="flex items-center gap-3">
-        <div class="bg-emerald-600 p-2.5 rounded-xl shadow-inner text-white">
-          <i class="fa-solid fa-wheat-awn text-2xl"></i>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight">AgroPrescreve &bull; Consultoria Técnica</h1>
-          <p class="text-xs text-emerald-200">Recomendação Agronômica, Modo de Ação & Filtro em Cortina para Doenças e Pragas</p>
-        </div>
+  <!-- Menu Lateral Corporativo (Sidebar) -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#0b1120] text-slate-300 border-r border-slate-800/80 z-40">
+    <!-- Cabeçalho da Marca -->
+    <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-800/80">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+        TF
       </div>
-      <div class="flex items-center gap-2 flex-wrap justify-end">
-        <button onclick="toggleModoEscuro()" id="btnModoEscuro" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-emerald-500 shadow-sm cursor-pointer" title="Modo Noturno / Alto Contraste">
-          <i class="fa-solid fa-moon"></i> <span class="hidden sm:inline">Modo Escuro</span>
+      <div class="min-w-0">
+        <div class="text-sm font-extrabold text-white tracking-tight truncate">TERRA FÉRTIL</div>
+        <div class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">Consultoria Técnica</div>
+      </div>
+    </div>
+
+    <!-- Navegação Principal -->
+    <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto text-xs font-medium">
+      <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Prescrição &amp; Campo</div>
+
+      <a href="#secao-tabela" class="nav-item-active flex items-center gap-3 px-3 py-2.5 rounded-r-lg transition">
+        <i class="fa-solid fa-table-cells-large w-4 text-center text-emerald-400"></i>
+        <span>Catálogo de Defensivos</span>
+      </a>
+
+      <a href="#secaoGaleriaVisual" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+        <i class="fa-solid fa-images w-4 text-center text-slate-400"></i>
+        <span>Diagnóstico Visual Web</span>
+      </a>
+
+      <a href="#secao-analise" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+        <i class="fa-solid fa-shield-halved w-4 text-center text-slate-400"></i>
+        <span>Manejo Antirresistência</span>
+      </a>
+
+      <button onclick="abrirModalPrescricao()" id="btnPrescricaoHeader" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition cursor-pointer">
+        <span class="flex items-center gap-3">
+          <i class="fa-solid fa-clipboard-check w-4 text-center text-amber-400"></i>
+          <span>Receituário / Prescrição</span>
+        </span>
+        <span id="badgeQtdPrescricao" class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
+
+      <div class="pt-5 px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Ferramentas &amp; Bulas</div>
+
+      <button onclick="abrirCalculadoraCalda()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition cursor-pointer">
+        <i class="fa-solid fa-calculator w-4 text-center text-teal-400"></i>
+        <span>Calculadora de Tanque</span>
+      </button>
+
+      <button onclick="abrirRepositorioBulas()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition cursor-pointer">
+        <i class="fa-solid fa-folder-open w-4 text-center text-amber-300"></i>
+        <span>Pasta de Bulas Digital</span>
+      </button>
+
+      <button onclick="abrirModalEstoqueDiario()" id="btnEstoqueHeader" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition cursor-pointer">
+        <span class="flex items-center gap-3 truncate">
+          <i class="fa-solid fa-boxes-packing w-4 text-center text-sky-400"></i>
+          <span class="truncate">Estoque Diário (PDF)</span>
+        </span>
+        <span id="badgeStatusEstoqueHeader" class="bg-slate-800 text-sky-300 border border-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+
+      <button onclick="openModal()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition cursor-pointer">
+        <i class="fa-solid fa-file-pdf w-4 text-center text-rose-400"></i>
+        <span>Importar Bula / Produto</span>
+      </button>
+
+      <div class="pt-5 px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Sistema &amp; Segurança</div>
+
+      <div class="px-2 grid grid-cols-2 gap-1.5">
+        <button onclick="exportarBackupCompleto()" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition cursor-pointer" title="Salvar backup em JSON">
+          <i class="fa-solid fa-floppy-disk text-emerald-400"></i> Backup
         </button>
-        <button onclick="abrirCalculadoraCalda()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-teal-400 shadow-sm cursor-pointer" title="Calcular calda por tanque">
-          <i class="fa-solid fa-calculator text-amber-300"></i> Calculadora Tanque
-        </button>
-        <button onclick="abrirModalPrescricao()" id="btnPrescricaoHeader" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-amber-300 shadow-sm cursor-pointer" title="Ver Receita / Prescrição Pronta">
-          <i class="fa-solid fa-clipboard-check"></i> Prescrição <span id="badgeQtdPrescricao" class="bg-slate-900 text-amber-300 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-0.5">0</span>
-        </button>
-        <button id="btnInstalarAppHeader" onclick="dispararInstalacaoApp()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-amber-300 shadow-sm cursor-pointer" title="Instalar aplicativo no celular ou computador">
-          <i class="fa-solid fa-mobile-screen-button"></i> Instalar App
-        </button>
-        <button onclick="abrirRepositorioBulas()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-emerald-400 shadow-sm cursor-pointer" title="Abrir pasta digital com todas as bulas">
-          <i class="fa-solid fa-folder-open text-amber-300"></i> Repositório
-        </button>
-        <button onclick="exportarBackupCompleto()" class="bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-teal-500 shadow-sm cursor-pointer" title="Baixar arquivo de backup com todos os dados para usar em outro computador">
-          <i class="fa-solid fa-floppy-disk text-teal-200"></i> Backup
-        </button>
-        <button onclick="dispararImportacaoBackup()" class="bg-teal-800 hover:bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-teal-600 shadow-sm cursor-pointer" title="Restaurar dados a partir de um arquivo de backup">
-          <i class="fa-solid fa-cloud-arrow-up text-amber-300"></i> Restaurar
+        <button onclick="dispararImportacaoBackup()" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition cursor-pointer" title="Restaurar backup">
+          <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i> Restaurar
         </button>
         <input type="file" id="inputRestaurarBackup" accept=".json" class="hidden" onchange="restaurarBackupCompleto(event)">
-        <button onclick="exportCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-emerald-500 shadow-sm cursor-pointer" title="Exportar tabela para planilha CSV">
-          <i class="fa-solid fa-file-csv"></i> CSV
-        </button>
-        <button onclick="abrirModalEstoqueDiario()" id="btnEstoqueHeader" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-sky-400 shadow-sm cursor-pointer" title="Importar PDF diário de posição de estoque">
-          <i class="fa-solid fa-boxes-packing text-amber-300"></i> Estoque Diário <span id="badgeStatusEstoqueHeader" class="bg-sky-900 text-sky-200 text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-0.5">0</span>
-        </button>
-        <button onclick="openModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm cursor-pointer" title="Cadastrar produto ou importar novas bulas PDF">
-          <i class="fa-solid fa-file-pdf"></i> Novo Produto / PDF
-        </button>
+      </div>
+
+      <button id="btnInstalarAppHeader" onclick="dispararInstalacaoApp()" class="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold transition cursor-pointer">
+        <i class="fa-solid fa-mobile-screen-button"></i> Instalar Aplicativo
+      </button>
+    </nav>
+
+    <!-- Rodapé da Unidade -->
+    <div class="p-4 border-t border-slate-800/80 bg-slate-950/50">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="text-[11px]">
+          <div class="font-bold text-slate-200">Unidade Guaraciaba Loja 4</div>
+          <div class="text-slate-500 text-[10px]">Base Agronômica Ativa</div>
+        </div>
       </div>
     </div>
-  </header>
+  </aside>
 
-  <!-- Main Content -->
-  <main class="max-w-[1720px] mx-auto px-3 sm:px-6 py-5 flex-1 w-full space-y-5">
+  <!-- Área Principal -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
 
-    <!-- KPI Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-          <span>Total de Produtos</span>
-          <i class="fa-solid fa-boxes-stacked text-emerald-600"></i>
-        </div>
-        <div class="text-2xl font-bold text-slate-800 mt-2" id="kpi-total">0</div>
-        <div class="text-[11px] text-emerald-600 mt-1">Registrados na base</div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-          <span>Resultados Filtrados</span>
-          <i class="fa-solid fa-filter text-amber-500"></i>
-        </div>
-        <div class="text-2xl font-bold text-slate-800 mt-2" id="kpi-filtrados">0</div>
-        <div class="text-[11px] text-slate-500 mt-1">Aptos para recomendação</div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-          <span>Pragas / Alvos Distintos</span>
-          <i class="fa-solid fa-bug text-indigo-500"></i>
-        </div>
-        <div class="text-2xl font-bold text-slate-800 mt-2" id="kpi-alvos">0</div>
-        <div class="text-[11px] text-indigo-600 mt-1">Botões de busca rápida</div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-          <span>Carência Média</span>
-          <i class="fa-solid fa-calendar-check text-rose-500"></i>
-        </div>
-        <div class="text-2xl font-bold text-slate-800 mt-2" id="kpi-carencia">0d</div>
-        <div class="text-[11px] text-rose-600 mt-1">Intervalo de colheita</div>
-      </div>
-    </div>
-
-    <!-- Search & Filter Controls -->
-    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-      <!-- Chips Rápidos de Classes de Defensivos -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-        <span class="text-slate-400 font-bold whitespace-nowrap mr-1"><i class="fa-solid fa-layer-group text-emerald-600"></i> Filtro Rápido:</span>
-        <button onclick="selecionarClasseRapida('')" id="chipClasse_todas" class="chip-classe px-3 py-1.5 rounded-lg border border-emerald-900 bg-emerald-800 text-white font-bold whitespace-nowrap transition cursor-pointer">
-          🌿 Todos
-        </button>
-        <button onclick="selecionarClasseRapida('IRAC')" id="chipClasse_IRAC" class="chip-classe px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
-          🦟 Inseticidas (IRAC)
-        </button>
-        <button onclick="selecionarClasseRapida('FRAC')" id="chipClasse_FRAC" class="chip-classe px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
-          🍄 Fungicidas (FRAC)
-        </button>
-        <button onclick="selecionarClasseRapida('HRAC')" id="chipClasse_HRAC" class="chip-classe px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
-          🌾 Herbicidas (HRAC)
-        </button>
-        <button onclick="selecionarClasseRapida('PIRE')" id="chipClasse_PIRE" class="chip-classe px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-yellow-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
-          ⚡ Piretroides (3A)
-        </button>
-        <button onclick="selecionarClasseRapida('BIO')" id="chipClasse_BIO" class="chip-classe px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
-          🌱 Biológicos & Verdes
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <!-- 1. Campo de Pesquisa Geral por Texto -->
-        <div class="md:col-span-4 relative">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <i class="fa-solid fa-magnifying-glass"></i>
+    <!-- Cabeçalho Superior Limpo -->
+    <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="lg:hidden w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold flex items-center justify-center text-xs shrink-0">TF</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
+            <span>Agronomia</span>
+            <i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <span>Consultoria Técnica</span>
+            <i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <span class="text-emerald-700 font-semibold">Unidade Guaraciaba Loja 4</span>
           </div>
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="Pesquisar por praga, produto, ativo..." 
-            class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm transition"
-            oninput="aoDigitarPesquisa()"
-          >
-          <button id="clearSearch" onclick="limparPesquisa()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
-            <i class="fa-solid fa-circle-xmark"></i>
-          </button>
-        </div>
-
-        <!-- 2. Cortina / Dropdown de Cultura -->
-        <div class="md:col-span-3">
-          <select id="filtroCultura" onchange="aoMudarCulturaSelect(this.value)" class="w-full py-3 px-3.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm font-medium text-slate-700">
-            <option value="">🌿 Todas as Culturas</option>
-            <optgroup label="Grandes Culturas & Grãos">
-              <option value="Soja">🌱 Soja</option>
-              <option value="Milho">🌽 Milho</option>
-              <option value="Algodao">🌾 Algodão</option>
-              <option value="Feijao">🫘 Feijão</option>
-              <option value="Arroz">🌾 Arroz</option>
-              <option value="Trigo">🌾 Trigo</option>
-              <option value="Cafe">☕ Café</option>
-              <option value="Cana">🎋 Cana-de-açúcar</option>
-              <option value="Sorgo">🌾 Sorgo</option>
-              <option value="Amendoim">🥜 Amendoim</option>
-            </optgroup>
-            <optgroup label="Olericultura & Hortaliças">
-              <option value="Batata">🥔 Batata</option>
-              <option value="Tomate">🍅 Tomate</option>
-              <option value="Cebola">🧅 Cebola / Alho</option>
-              <option value="Pimentao">🫑 Pimentão</option>
-              <option value="Cenoura">🥕 Cenoura / Beterraba</option>
-              <option value="Alface">🥬 Alface / Folhosas</option>
-              <option value="Hortifruti">🥬 Hortifrúti em Geral</option>
-            </optgroup>
-            <optgroup label="Fruticultura">
-              <option value="Citros">🍊 Citros (Laranja/Limão)</option>
-              <option value="Uva">🍇 Uva</option>
-              <option value="Banana">🍌 Banana</option>
-              <option value="Manga">🥭 Manga</option>
-              <option value="Melao">🍈 Melão / Melancia</option>
-              <option value="Maca">🍎 Maçã</option>
-              <option value="Morango">🍓 Morango</option>
-              <option value="Mamão">🍈 Mamão</option>
-            </optgroup>
-            <optgroup label="Pastagens & Florestais">
-              <option value="Pastagens">🌱 Pastagens / Braquiária</option>
-              <option value="Eucalipto">🌲 Eucalipto / Pinus</option>
-            </optgroup>
-          </select>
-        </div>
-
-        <!-- 3. NOVA CORTINA / DROPDOWN DE DOENÇAS & PRAGAS -->
-        <div class="md:col-span-3">
-          <select id="filtroPragaDropdown" onchange="aoSelecionarPragaDropdown(this.value)" class="w-full py-3 px-3.5 bg-slate-50 border border-slate-300 text-slate-800 font-semibold rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
-            <option value="">🐛 Todas as Doenças & Pragas</option>
-            <!-- Preenchido dinamicamente com todas as pragas da cultura -->
-          </select>
-        </div>
-
-        <!-- 4. Cortina / Dropdown de Classe Química (IRAC, FRAC, HRAC) -->
-        <div class="md:col-span-2">
-          <select id="filtroClasse" onchange="filtrarDados()" class="w-full py-3 px-3.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm font-medium text-slate-700">
-            <option value="">Todas as Classes</option>
-            <option value="IRAC">Inseticidas e acaricidas</option>
-            <option value="FRAC">Fungicidas</option>
-            <option value="HRAC">Herbicidas</option>
-          </select>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">AgroPrescreve &bull; Recomendação Agronômica &amp; Manejo</h1>
         </div>
       </div>
 
-      <!-- Barra sutil e limpa de Atalhos de Cultura -->
-      <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar flex-1">
-          <span class="text-slate-400 font-medium whitespace-nowrap mr-1">Atalho Cultura:</span>
-          <button onclick="selecionarCulturaIcone('')" id="btnCult_todas" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-emerald-800 text-white font-semibold text-xs whitespace-nowrap transition">
-            Todas
-          </button>
-          <button onclick="selecionarCulturaIcone('Soja')" id="btnCult_Soja" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🌱 Soja
-          </button>
-          <button onclick="selecionarCulturaIcone('Milho')" id="btnCult_Milho" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🌽 Milho
-          </button>
-          <button onclick="selecionarCulturaIcone('Algodao')" id="btnCult_Algodao" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🌾 Algodão
-          </button>
-          <button onclick="selecionarCulturaIcone('Batata')" id="btnCult_Batata" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🥔 Batata
-          </button>
-          <button onclick="selecionarCulturaIcone('Tomate')" id="btnCult_Tomate" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🍅 Tomate
-          </button>
-          <button onclick="selecionarCulturaIcone('Citros')" id="btnCult_Citros" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🍊 Citros
-          </button>
-          <button onclick="selecionarCulturaIcone('Feijao')" id="btnCult_Feijao" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            🫘 Feijão
-          </button>
-          <button onclick="selecionarCulturaIcone('Cafe')" id="btnCult_Cafe" class="cultura-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition">
-            ☕ Café
-          </button>
-        </div>
+      <!-- Ações Rápidas do Cabeçalho -->
+      <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+        <button onclick="abrirModalPrescricao()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>Prescrição</span>
+        </button>
 
-        <div class="flex items-center gap-2 whitespace-nowrap self-end sm:self-auto flex-wrap">
-          <button onclick="alternarFiltroApenasEstoque()" id="btnFiltroApenasEstoque" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-300 bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:border-emerald-400 transition cursor-pointer flex items-center gap-1" title="Mostrar somente produtos com saldo positivo no estoque diário">
-            <i class="fa-solid fa-box-open text-sky-600"></i> Só em Estoque
-          </button>
-          <span id="badgeStatusAlvoAtivo" class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-            Nenhuma praga filtrada
-          </span>
-          <button onclick="limparFiltroPraga()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 transition cursor-pointer">
-            <i class="fa-solid fa-rotate-left"></i> Limpar Alvo
-          </button>
-        </div>
+        <button onclick="openModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span class="hidden sm:inline">Novo Produto / PDF</span>
+        </button>
+
+        <button onclick="exportCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer" title="Exportar tabela para planilha CSV">
+          <i class="fa-solid fa-file-csv text-emerald-600"></i>
+          <span class="hidden md:inline">CSV</span>
+        </button>
+
+        <button onclick="toggleModoEscuro()" id="btnModoEscuro" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer" title="Modo Noturno / Alto Contraste">
+          <i class="fa-solid fa-moon"></i>
+          <span class="hidden xl:inline">Modo Escuro</span>
+        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Main Grid: Table & Visual Analysis -->
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+    <!-- Conteúdo Principal -->
+    <main class="max-w-full w-full mx-auto px-3 sm:px-6 py-5 space-y-5 flex-1">
 
-      <!-- Left Column: Table Section & Visual Symptoms Gallery Below -->
-      <div class="xl:col-span-9 lg:col-span-8 space-y-5">
+      <!-- 1. Faixa Compacta de Acesso Rápido aos Módulos -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div onclick="openModal()" class="ent-panel rounded-xl p-3 border border-slate-200 hover:border-emerald-500 cursor-pointer transition flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-sm shrink-0 transition">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Importação em Lote</span>
+            <span class="text-xs font-extrabold text-slate-900 truncate block">Cadastrar Bulas PDF</span>
+          </div>
+        </div>
 
-        <!-- Table Section -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-          <div class="p-4 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2 bg-slate-50/50">
-            <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+        <div onclick="abrirModalEstoqueDiario()" class="ent-panel rounded-xl p-3 border border-slate-200 hover:border-sky-500 cursor-pointer transition flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-sm shrink-0 transition">
+            <i class="fa-solid fa-boxes-packing"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Disponibilidade Física</span>
+            <span class="text-xs font-extrabold text-slate-900 truncate block">Estoque Diário (PDF)</span>
+          </div>
+        </div>
+
+        <div onclick="abrirCalculadoraCalda()" class="ent-panel rounded-xl p-3 border border-slate-200 hover:border-teal-500 cursor-pointer transition flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-sm shrink-0 transition">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Dimensionamento</span>
+            <span class="text-xs font-extrabold text-slate-900 truncate block">Calculadora de Tanque</span>
+          </div>
+        </div>
+
+        <div onclick="abrirRepositorioBulas()" class="ent-panel rounded-xl p-3 border border-slate-200 hover:border-amber-500 cursor-pointer transition flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-sm shrink-0 transition">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Arquivo Técnico</span>
+            <span class="text-xs font-extrabold text-slate-900 truncate block">Pasta de Bulas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Indicadores Executivos (KPIs) -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="ent-panel p-4 rounded-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500">Total de Produtos</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums" id="kpi-total">0</div>
+          <div class="text-[11px] text-emerald-700 font-medium mt-1">Registrados na base</div>
+        </div>
+
+        <div class="ent-panel p-4 rounded-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500">Resultados Filtrados</span>
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums" id="kpi-filtrados">0</div>
+          <div class="text-[11px] text-slate-500 mt-1">Aptos para recomendação</div>
+        </div>
+
+        <div class="ent-panel p-4 rounded-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500">Pragas / Alvos Distintos</span>
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums" id="kpi-alvos">0</div>
+          <div class="text-[11px] text-indigo-600 font-medium mt-1">Cortina de busca rápida</div>
+        </div>
+
+        <div class="ent-panel p-4 rounded-xl bg-gradient-to-br from-white to-rose-50/40">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500">Carência Média</span>
+            <i class="fa-solid fa-calendar-check text-rose-500 text-xs"></i>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums" id="kpi-carencia">0d</div>
+          <div class="text-[11px] text-rose-600 font-medium mt-1">Intervalo de colheita</div>
+        </div>
+      </section>
+
+      <!-- 3. Painel Principal: Filtros + Tabela Centralizada -->
+      <section id="secao-tabela" class="ent-panel rounded-xl overflow-hidden flex flex-col">
+
+        <!-- Cabeçalho da Tabela -->
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2 bg-white">
+          <div class="flex items-center gap-2.5">
+            <h2 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
               <i class="fa-solid fa-list-check text-emerald-600"></i> Produtos Disponíveis para a Recomendação
             </h2>
-            <div class="flex items-center gap-2">
-              <span id="badgeAtualizacaoEstoqueTabela" onclick="abrirModalEstoqueDiario()" class="text-[11px] bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition" title="Clique para atualizar o PDF de estoque diário">
-                <i class="fa-solid fa-boxes-stacked text-sky-600"></i> Estoque: Não importado
-              </span>
-              <span id="badgeContagem" class="text-xs bg-slate-200 px-2.5 py-1 rounded-full font-semibold text-slate-700">0 itens</span>
-            </div>
+            <span id="badgeContagem" class="text-[11px] bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full font-bold text-slate-700 tabular-nums">0 itens</span>
           </div>
-
-          <div class="w-full flex-1 overflow-x-hidden p-2 sm:p-0">
-            <table class="w-full text-left text-xs table-fixed border-collapse">
-              <colgroup>
-                <col style="width: 3.5%;">
-                <col style="width: 13.5%;">
-                <col style="width: 11%;">
-                <col style="width: 12.5%;">
-                <col style="width: 17.5%;">
-                <col style="width: 13.5%;">
-                <col style="width: 10%;">
-                <col style="width: 10%;">
-                <col style="width: 8.5%;">
-              </colgroup>
-              <thead class="bg-slate-100 text-slate-700 uppercase tracking-wider font-bold text-[10px] border-b border-slate-200">
-                <tr>
-                  <th class="py-2.5 px-1.5 text-center" title="Selecionar para Prescrição"><i class="fa-solid fa-square-check"></i></th>
-                  <th class="py-2.5 px-2.5">Produto</th>
-                  <th class="py-2.5 px-2">Ingrediente Ativo</th>
-                  <th class="py-2.5 px-2">Mecanismo & Tox</th>
-                  <th class="py-2.5 px-2.5">Pragas / Alvos</th>
-                  <th class="py-2.5 px-2.5">Cultura</th>
-                  <th class="py-2.5 px-2 text-center">Dose (20L)</th>
-                  <th class="py-2.5 px-2 text-center bg-sky-50/70 text-sky-900">Estoque</th>
-                  <th class="py-2.5 px-1.5 text-center">Ações</th>
-                </tr>
-              </thead>
-              <tbody id="tabelaCorpo" class="divide-y divide-slate-100 text-slate-700">
-                <!-- Populated by JavaScript -->
-              </tbody>
-            </table>
-            <div id="semResultados" class="hidden py-12 text-center text-slate-400">
-              <i class="fa-solid fa-magnifying-glass-chart text-4xl mb-3 text-slate-300"></i>
-              <p class="font-medium text-sm">Nenhum defensivo encontrado para essa combinação.</p>
-              <p class="text-xs mt-1">Tente ajustar o nome da praga ou limpar os filtros de cultura.</p>
-            </div>
+          <div class="flex items-center gap-2">
+            <span id="badgeAtualizacaoEstoqueTabela" onclick="abrirModalEstoqueDiario()" class="text-[11px] bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition" title="Clique para atualizar o PDF de estoque diário">
+              <i class="fa-solid fa-boxes-stacked text-sky-600"></i> Estoque: Não importado
+            </span>
           </div>
         </div>
 
-        <!-- SEÇÃO VISUAL: BUSCADOR DE FOTOS REAIS DA INTERNET & DIAGNÓSTICO -->
-        <div id="secaoGaleriaVisual" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-200">
-          <div class="p-4 border-b border-slate-100 bg-slate-50/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <i class="fa-solid fa-globe text-emerald-600"></i> 
-                Fotos Reais de Diagnóstico na Web: <span id="alvoNomeVisual" class="text-emerald-700 font-extrabold uppercase ml-1">Míldio</span>
-              </h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">Fotografias reais de sintomas em plantas coletadas de bases agronômicas abertas e da web.</p>
-            </div>
-            
-            <div class="flex items-center gap-2 flex-wrap">
-              <button onclick="buscarFotosInternet(document.getElementById('searchInput').value.trim() || 'mildio')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
-                <i class="fa-solid fa-arrows-rotate"></i> Atualizar Fotos Web
-              </button>
-              <a id="btnGoogleImagens" href="https://www.google.com/search?tbm=isch&q=sintomas+mildio+folhas+lavoura" target="_blank" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-brands fa-google text-red-500"></i> Ver no Google Fotos
-              </a>
-            </div>
-          </div>
+        <!-- Chips Rápidos de Classes de Defensivos -->
+        <div class="px-5 py-2.5 bg-slate-50/70 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto text-xs">
+          <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] whitespace-nowrap mr-1">Classe:</span>
+          <button onclick="selecionarClasseRapida('')" id="chipClasse_todas" class="chip-classe px-3 py-1 rounded-md border border-emerald-900 bg-emerald-800 text-white font-bold whitespace-nowrap transition cursor-pointer">
+            🌿 Todos
+          </button>
+          <button onclick="selecionarClasseRapida('IRAC')" id="chipClasse_IRAC" class="chip-classe px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
+            🦟 Inseticidas (IRAC)
+          </button>
+          <button onclick="selecionarClasseRapida('FRAC')" id="chipClasse_FRAC" class="chip-classe px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-rose-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
+            🍄 Fungicidas (FRAC)
+          </button>
+          <button onclick="selecionarClasseRapida('HRAC')" id="chipClasse_HRAC" class="chip-classe px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
+            🌾 Herbicidas (HRAC)
+          </button>
+          <button onclick="selecionarClasseRapida('PIRE')" id="chipClasse_PIRE" class="chip-classe px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-yellow-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
+            ⚡ Piretroides (3A)
+          </button>
+          <button onclick="selecionarClasseRapida('BIO')" id="chipClasse_BIO" class="chip-classe px-3 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-semibold whitespace-nowrap transition cursor-pointer">
+            🌱 Biológicos &amp; Verdes
+          </button>
+        </div>
 
-          <!-- Cards das 3 Imagens Reais -->
-          <div class="p-5">
-            <div id="statusCarregamentoFotos" class="hidden mb-3 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 flex items-center gap-2">
-              <i class="fa-solid fa-spinner fa-spin text-emerald-600"></i> Buscando fotografias reais de alta resolução na web para o alvo...
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cardsImagensSintomas">
-              <!-- Preenchido dinamicamente com fotos reais -->
-            </div>
-
-            <!-- Dica agronômica / Guia de identificação de campo -->
-            <div id="guiaIdentificacao" class="mt-4 p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-xl flex items-start gap-3">
-              <div class="text-emerald-700 text-lg mt-0.5"><i class="fa-solid fa-lightbulb"></i></div>
-              <div class="text-xs text-emerald-950">
-                <p class="font-bold" id="tituloDicaCampo">Dica Agronômica para Confirmação no Campo:</p>
-                <p class="mt-0.5 leading-relaxed text-emerald-900" id="textoDicaCampo">
-                  No <b>Míldio</b>, observe na face superior (adaxial) manchas translúcidas ('manchas de óleo' delimitadas pelas nervuras). Na face inferior (abaxial), em alta umidade, surge o mofo/eflorescência esbranquiçada e aveludada característica dos esporangióforos.
-                </p>
+        <!-- Barra de Pesquisa e Filtros em Cortina -->
+        <div class="px-5 py-3 bg-white border-b border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <!-- 1. Campo de Pesquisa Geral por Texto -->
+            <div class="md:col-span-4 relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
               </div>
+              <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Pesquisar por praga, sintoma, produto ou ativo..." 
+                class="w-full pl-8 pr-8 py-2 bg-slate-50/70 focus:bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none text-xs transition"
+                oninput="aoDigitarPesquisa()"
+              >
+              <button id="clearSearch" onclick="limparPesquisa()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-circle-xmark text-xs"></i>
+              </button>
+            </div>
+
+            <!-- 2. Cortina / Dropdown de Cultura -->
+            <div class="md:col-span-3">
+              <select id="filtroCultura" onchange="aoMudarCulturaSelect(this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:outline-none text-xs font-semibold text-slate-700">
+                <option value="">🌿 Todas as Culturas</option>
+              </select>
+            </div>
+
+            <!-- 3. Cortina / Dropdown de Doenças & Pragas -->
+            <div class="md:col-span-3">
+              <select id="filtroPragaDropdown" onchange="aoSelecionarPragaDropdown(this.value)" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 text-slate-800 font-semibold rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:outline-none text-xs">
+                <option value="">🐛 Todas as Doenças &amp; Pragas</option>
+              </select>
+            </div>
+
+            <!-- 4. Cortina / Dropdown de Classe Química -->
+            <div class="md:col-span-2">
+              <select id="filtroClasse" onchange="filtrarDados()" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:outline-none text-xs font-semibold text-slate-700">
+                <option value="">Todas as Classes</option>
+                <option value="IRAC">Inseticidas e acaricidas</option>
+                <option value="FRAC">Fungicidas</option>
+                <option value="HRAC">Herbicidas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Atalhos de Cultura + Estoque -->
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar flex-1">
+              <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] whitespace-nowrap mr-1">Cultura:</span>
+              <button onclick="selecionarCulturaIcone('')" id="btnCult_todas" class="cultura-btn px-2.5 py-1 rounded-md border border-emerald-900 bg-emerald-800 text-white font-semibold text-xs whitespace-nowrap transition cursor-pointer">
+                Todas
+              </button>
+              <button onclick="selecionarCulturaIcone('Soja')" id="btnCult_Soja" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🌱 Soja
+              </button>
+              <button onclick="selecionarCulturaIcone('Milho')" id="btnCult_Milho" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🌽 Milho
+              </button>
+              <button onclick="selecionarCulturaIcone('Algodao')" id="btnCult_Algodao" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🌾 Algodão
+              </button>
+              <button onclick="selecionarCulturaIcone('Batata')" id="btnCult_Batata" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🥔 Batata
+              </button>
+              <button onclick="selecionarCulturaIcone('Tomate')" id="btnCult_Tomate" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🍅 Tomate
+              </button>
+              <button onclick="selecionarCulturaIcone('Citros')" id="btnCult_Citros" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🍊 Citros
+              </button>
+              <button onclick="selecionarCulturaIcone('Feijao')" id="btnCult_Feijao" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                🫘 Feijão
+              </button>
+              <button onclick="selecionarCulturaIcone('Cafe')" id="btnCult_Cafe" class="cultura-btn px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium text-xs whitespace-nowrap transition cursor-pointer">
+                ☕ Café
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 whitespace-nowrap self-end sm:self-auto flex-wrap">
+              <button onclick="alternarFiltroApenasEstoque()" id="btnFiltroApenasEstoque" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-300 bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:border-emerald-400 transition cursor-pointer flex items-center gap-1" title="Mostrar somente produtos com saldo positivo no estoque diário">
+                <i class="fa-solid fa-box-open text-sky-600"></i> Só em Estoque
+              </button>
+              <span id="badgeStatusAlvoAtivo" class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                Todas as pragas
+              </span>
+              <button onclick="limparFiltroPraga()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 transition cursor-pointer">
+                <i class="fa-solid fa-rotate-left"></i> Limpar Alvo
+              </button>
             </div>
           </div>
         </div>
 
-      </div>
+        <!-- Tabela Corporativa Ajustada à Tela -->
+        <div class="table-container w-full flex-1 overflow-x-auto max-h-[640px] p-2 sm:p-0">
+          <table class="w-full text-left text-xs table-fixed border-collapse tabular-nums">
+            <colgroup>
+              <col style="width: 3.5%;">
+              <col style="width: 13.5%;">
+              <col style="width: 11%;">
+              <col style="width: 12.5%;">
+              <col style="width: 17.5%;">
+              <col style="width: 13.5%;">
+              <col style="width: 10%;">
+              <col style="width: 10%;">
+              <col style="width: 8.5%;">
+            </colgroup>
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-bold text-[10px] border-b border-slate-200 sticky top-0 z-10">
+              <tr>
+                <th class="py-3 px-1.5 text-center" title="Selecionar para Prescrição"><i class="fa-solid fa-square-check"></i></th>
+                <th class="py-3 px-2.5 text-center">Produto</th>
+                <th class="py-3 px-2 text-center">Ingrediente Ativo</th>
+                <th class="py-3 px-2 text-center">Mecanismo &amp; Tox</th>
+                <th class="py-3 px-2.5 text-center">Pragas / Alvos</th>
+                <th class="py-3 px-2.5 text-center">Cultura</th>
+                <th class="py-3 px-2 text-center">Dose (20L)</th>
+                <th class="py-3 px-2 text-center bg-sky-50/70 text-sky-900">Estoque</th>
+                <th class="py-3 px-1.5 text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCorpo" class="divide-y divide-slate-100 text-slate-700 bg-white">
+            </tbody>
+          </table>
+          <div id="semResultados" class="hidden py-14 text-center text-slate-400 bg-white">
+            <i class="fa-solid fa-magnifying-glass-chart text-3xl mb-2.5 text-slate-300"></i>
+            <p class="font-bold text-sm text-slate-600">Nenhum defensivo encontrado para essa combinação.</p>
+            <p class="text-xs mt-1">Tente ajustar o nome da praga ou limpar os filtros de cultura.</p>
+          </div>
+        </div>
+      </section>
 
-      <!-- Right Panel: Resistance Management & Chart -->
-      <div class="xl:col-span-3 lg:col-span-4 space-y-5">
-        
-        <!-- Resistance Strategy Box -->
-        <div class="bg-gradient-to-br from-emerald-900 to-teal-800 text-white p-4 rounded-2xl shadow-sm">
-          <div class="flex items-center gap-1.5 text-amber-300 text-[10.5px] font-bold uppercase tracking-wider">
+      <!-- 4. Galeria Visual de Diagnóstico na Web -->
+      <section id="secaoGaleriaVisual" class="ent-panel rounded-xl overflow-hidden transition-all duration-200">
+        <div class="px-5 py-4 border-b border-slate-200 bg-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-globe text-emerald-600"></i> 
+              Fotos Reais de Diagnóstico na Web: <span id="alvoNomeVisual" class="text-emerald-700 font-extrabold uppercase ml-1">Míldio</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Fotografias reais de sintomas em plantas coletadas de bases agronômicas abertas e da web.</p>
+          </div>
+          
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="buscarFotosInternet(document.getElementById('searchInput').value.trim() || 'mildio')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-arrows-rotate"></i> Atualizar Fotos Web
+            </button>
+            <a id="btnGoogleImagens" href="https://www.google.com/search?tbm=isch&q=sintomas+mildio+folhas+lavoura" target="_blank" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-brands fa-google text-rose-500"></i> Ver no Google Fotos
+            </a>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white">
+          <div id="statusCarregamentoFotos" class="hidden mb-3 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 flex items-center gap-2">
+            <i class="fa-solid fa-spinner fa-spin text-emerald-600"></i> Buscando fotografias reais de alta resolução na web para o alvo...
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cardsImagensSintomas">
+          </div>
+
+          <div id="guiaIdentificacao" class="mt-4 p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-xl flex items-start gap-3">
+            <div class="text-emerald-700 text-lg mt-0.5"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="text-xs text-emerald-950">
+              <p class="font-bold" id="tituloDicaCampo">Dica Agronômica para Confirmação no Campo:</p>
+              <p class="mt-0.5 leading-relaxed text-emerald-900" id="textoDicaCampo">
+                No <b>Míldio</b>, observe na face superior (adaxial) manchas translúcidas ('manchas de óleo' delimitadas pelas nervuras). Na face inferior (abaxial), em alta umidade, surge o mofo/eflorescência esbranquiçada e aveludada característica dos esporangióforos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Painel Técnico & Antirresistência (3 Colunas Lado a Lado) -->
+      <section id="secao-analise" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Diretriz Antirresistência -->
+        <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-5 rounded-xl shadow-sm border border-slate-800 flex flex-col">
+          <div class="flex items-center gap-1.5 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
             <i class="fa-solid fa-shield-halved"></i> Diretriz Antirresistência
           </div>
-          <h3 class="font-bold text-xs mt-1 text-white tracking-tight">Manejo de Mecanismos de Ação</h3>
-          <p class="text-[10px] text-emerald-100/80 mt-1 leading-snug">
+          <h3 class="font-extrabold text-sm mt-1 text-white">Manejo de Mecanismos de Ação</h3>
+          <p class="text-[11px] text-emerald-100/80 mt-1 leading-snug">
             Alterne os mecanismos de ação químico/biológico entre ciclos de pulverização para evitar pressão de seleção e resistência de pragas.
           </p>
-          <div id="gruposDisponiveisTags" class="mt-2.5 space-y-1.5 max-h-80 overflow-y-auto pr-1">
-            <!-- Group badges populated by JS -->
+          <div id="gruposDisponiveisTags" class="mt-3.5 space-y-2 max-h-72 overflow-y-auto pr-1 flex-1">
           </div>
         </div>
 
-        <!-- Chart Box -->
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center justify-between">
+        <!-- Gráfico Distribuição por Classe -->
+        <div class="ent-panel p-5 rounded-xl flex flex-col">
+          <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Distribuição por Classe Química</span>
             <i class="fa-solid fa-chart-pie text-slate-400"></i>
           </h3>
-          <div class="relative h-56 flex items-center justify-center">
+          <p class="text-[11px] text-slate-400 mb-3">Proporção dos defensivos filtrados por grupo</p>
+          <div class="relative h-56 flex-1 flex items-center justify-center">
             <canvas id="chartClasses"></canvas>
           </div>
         </div>
 
         <!-- Card de Piretroides (IRAC Grupo 3A) -->
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+        <div class="ent-panel p-5 rounded-xl space-y-3 flex flex-col">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-bolt text-amber-500"></i>
               <span>Piretroides Registrados</span>
             </h3>
@@ -543,38 +642,33 @@
             Inseticidas <b>IRAC Grupo 3A</b> (moduladores de canais de sódio). Ação rápida de choque (<i>knockdown</i>) e repelência por contato e ingestão.
           </p>
 
-          <!-- Lista Dinâmica de Piretroides da Base -->
-          <div id="listaPiretroidesContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-            <!-- Preenchido dinamicamente pelo JavaScript com os produtos que são piretroides -->
+          <div id="listaPiretroidesContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1 flex-1">
           </div>
 
-          <!-- Rodapé técnico do card -->
           <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <button onclick="filtrarApenasPiretroides()" class="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 transition">
+            <button onclick="filtrarApenasPiretroides()" class="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 transition cursor-pointer">
               <i class="fa-solid fa-filter"></i> Filtrar só piretroides na tabela
             </button>
             <span class="text-slate-400 text-[10px]">Grupo 3A</span>
           </div>
         </div>
+      </section>
 
-      </div>
+    </main>
+  </div>
 
-    </div>
-
-  </main>
-
-    <!-- MODAL: CALCULADORA AGRONÔMICA DE TANQUE & CALDA -->
-  <div id="modalCalculadora" onclick="if(event.target === this) fecharCalculadoraCalda()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+  <!-- MODAL: CALCULADORA AGRONÔMICA DE TANQUE & CALDA -->
+  <div id="modalCalculadora" onclick="if(event.target === this) fecharCalculadoraCalda()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto border border-slate-200">
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-teal-800 text-white sticky top-0 z-20 flex-shrink-0">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-20 flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-calculator text-amber-300 text-lg"></i>
+          <i class="fa-solid fa-calculator text-emerald-400 text-lg"></i>
           <div>
-            <h3 class="font-bold text-sm sm:text-base">Calculadora de Calda & Tanque de Pulverização</h3>
-            <p class="text-[11px] text-teal-200">Dimensionamento de calda, dose e número de tanques</p>
+            <h3 class="font-bold text-sm sm:text-base">Calculadora de Calda &amp; Tanque de Pulverização</h3>
+            <p class="text-[11px] text-slate-400">Dimensionamento de calda, dose e número de tanques</p>
           </div>
         </div>
-        <button onclick="fecharCalculadoraCalda()" class="w-8 h-8 rounded-full bg-teal-900 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
+        <button onclick="fecharCalculadoraCalda()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -658,17 +752,17 @@
   </div>
 
   <!-- MODAL: GERADOR DE PRESCRIÇÃO / RECEITA TÉCNICA (WHATSAPP & IMPRESSÃO) -->
-  <div id="modalPrescricao" onclick="if(event.target === this) fecharModalPrescricao()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+  <div id="modalPrescricao" onclick="if(event.target === this) fecharModalPrescricao()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto border border-slate-200">
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-emerald-900 text-white sticky top-0 z-20 flex-shrink-0">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-20 flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-clipboard-check text-amber-300 text-xl"></i>
+          <i class="fa-solid fa-clipboard-check text-emerald-400 text-xl"></i>
           <div>
-            <h3 class="font-bold text-base">Receituário & Recomendação Agronômica</h3>
-            <p class="text-xs text-emerald-200">Resumo técnico formatado para envio direto ao produtor rural</p>
+            <h3 class="font-bold text-base">Receituário &amp; Recomendação Agronômica — Terra Fértil</h3>
+            <p class="text-xs text-slate-400">Unidade Guaraciaba Loja 4 • Resumo técnico formatado para envio direto ao produtor</p>
           </div>
         </div>
-        <button onclick="fecharModalPrescricao()" class="w-8 h-8 rounded-full bg-emerald-800 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
+        <button onclick="fecharModalPrescricao()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -680,7 +774,7 @@
             <input type="text" id="prescProdutor" placeholder="Ex: Fazenda Boa Vista" class="w-full p-1.5 mt-0.5 bg-white border border-slate-300 rounded text-xs font-semibold">
           </div>
           <div>
-            <label class="block font-bold text-slate-600 text-[10px] uppercase">Cultura & Área:</label>
+            <label class="block font-bold text-slate-600 text-[10px] uppercase">Cultura &amp; Área:</label>
             <input type="text" id="prescCulturaArea" placeholder="Ex: Tomate - 5 ha" class="w-full p-1.5 mt-0.5 bg-white border border-slate-300 rounded text-xs font-semibold">
           </div>
           <div>
@@ -699,7 +793,7 @@
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 text-xs mb-1">Orientações de Aplicação & Ordem de Calda:</label>
+          <label class="block font-bold text-slate-700 text-xs mb-1">Orientações de Aplicação &amp; Ordem de Calda:</label>
           <textarea id="prescObservacoes" rows="2" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium" placeholder="Ex: Aplicar nas primeiras horas da manhã. Utilizar adjuvante adequado. Respeitar o intervalo de reentrada."></textarea>
         </div>
       </div>
@@ -721,16 +815,15 @@
   </div>
 
   <!-- Details / Bula Modal -->
-  <div id="modalDetalhes" onclick="if(event.target === this) fecharModal()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-150 my-auto border border-slate-200">
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-100 sticky top-0 z-20 flex-shrink-0">
-        <h3 id="modalTitulo" class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">Ficha Técnica do Defensivo</h3>
-        <button onclick="fecharModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer shadow-sm" title="Fechar janela (Esc)">
+  <div id="modalDetalhes" onclick="if(event.target === this) fecharModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden my-auto border border-slate-200">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-20 flex-shrink-0">
+        <h3 id="modalTitulo" class="font-bold text-white text-sm sm:text-base flex items-center gap-2">Ficha Técnica do Defensivo</h3>
+        <button onclick="fecharModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shadow-sm" title="Fechar janela (Esc)">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
       <div class="p-5 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1 overscroll-contain" id="modalConteudo">
-        <!-- Detalhes preenchidos dinamicamente -->
       </div>
       <div class="p-4 bg-slate-100 border-t border-slate-200 flex justify-between items-center sticky bottom-0 z-20 flex-shrink-0">
         <button id="btnExcluirModal" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-xl transition text-xs flex items-center gap-1.5 border border-rose-300 shadow-sm cursor-pointer">
@@ -744,19 +837,17 @@
   </div>
 
   <!-- Add Product / PDF Upload Modal -->
-  <div id="modalNovo" onclick="if(event.target === this) fecharModalNovo()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+  <div id="modalNovo" onclick="if(event.target === this) fecharModalNovo()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
-      <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50 sticky top-0 z-10">
+      <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-10">
         <div>
-          <h3 class="font-bold text-slate-800 text-base">Auto-Importador de Receituário / Bula PDF</h3>
-          <p class="text-xs text-slate-500">Ao importar, novas pragas viram botões de busca rápida e ganham fotos de sintomas!</p>
+          <h3 class="font-bold text-white text-base">Auto-Importador de Receituário / Bula PDF</h3>
+          <p class="text-xs text-slate-400">Importação em lote com extração automática de pragas e culturas</p>
         </div>
-        <button onclick="fecharModalNovo()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button onclick="fecharModalNovo()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <div class="p-6 space-y-4 text-xs">
-        
-        <!-- Drag & Drop PDF Area -->
         <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/70 hover:bg-emerald-50 rounded-2xl p-6 text-center transition cursor-pointer relative" id="dropArea">
           <input type="file" id="pdfFileInput" accept="application/pdf" multiple class="absolute inset-0 opacity-0 cursor-pointer" onchange="processarMultiplosPDFs(this.files)">
           <div class="space-y-2 pointer-events-none">
@@ -838,34 +929,30 @@
             </button>
           </div>
         </form>
-
       </div>
     </div>
   </div>
 
   <!-- Repositório de Bulas / Biblioteca Digital Modal -->
-  <div id="modalRepositorio" onclick="if(event.target === this) fecharRepositorioBulas()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-150 my-auto border border-slate-200">
-      
-      <!-- Topo Modal -->
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-emerald-900 text-white sticky top-0 z-20 flex-shrink-0">
+  <div id="modalRepositorio" onclick="if(event.target === this) fecharRepositorioBulas()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden my-auto border border-slate-200">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-20 flex-shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-700/80 flex items-center justify-center text-amber-300 text-lg shadow-inner">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg shadow-inner">
             <i class="fa-solid fa-folder-open"></i>
           </div>
           <div>
             <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
               Pasta de Bulas &bull; Biblioteca Digital
             </h3>
-            <p class="text-xs text-emerald-200">Acesso instantâneo a todas as bulas e fichas técnicas cadastradas</p>
+            <p class="text-xs text-slate-400">Acesso instantâneo a todas as bulas e fichas técnicas cadastradas</p>
           </div>
         </div>
-        <button onclick="fecharRepositorioBulas()" class="w-8 h-8 rounded-full bg-emerald-800 hover:bg-rose-600 text-emerald-100 hover:text-white flex items-center justify-center transition cursor-pointer shadow-sm" title="Fechar (Esc)">
+        <button onclick="fecharRepositorioBulas()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shadow-sm" title="Fechar (Esc)">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
 
-      <!-- Barra de Pesquisa e Filtros da Biblioteca -->
       <div class="p-4 bg-slate-50 border-b border-slate-200 space-y-3 flex-shrink-0">
         <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div class="relative w-full sm:w-80">
@@ -900,10 +987,8 @@
         </div>
       </div>
 
-      <!-- Lista / Grid de Bulas -->
       <div class="p-4 sm:p-5 overflow-y-auto flex-1 overscroll-contain bg-slate-100/50">
         <div id="gridRepositorioBulas" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Preenchido dinamicamente pelo JavaScript -->
         </div>
         <div id="repositorioVazio" class="hidden text-center py-12 text-slate-400">
           <i class="fa-regular fa-folder-open text-4xl mb-2 text-slate-300"></i>
@@ -911,7 +996,6 @@
         </div>
       </div>
 
-      <!-- Rodapé Modal -->
       <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center sticky bottom-0 z-20 flex-shrink-0">
         <div class="text-[11px] text-slate-500 flex items-center gap-2">
           <i class="fa-solid fa-database text-emerald-600"></i>
@@ -921,22 +1005,21 @@
           <i class="fa-solid fa-xmark"></i> Fechar
         </button>
       </div>
-
     </div>
   </div>
 
   <!-- MODAL: IMPORTADOR DE ESTOQUE DIÁRIO EM PDF -->
-  <div id="modalEstoqueDiario" onclick="if(event.target === this) fecharModalEstoqueDiario()" class="fixed inset-0 bg-slate-900/60  z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+  <div id="modalEstoqueDiario" onclick="if(event.target === this) fecharModalEstoqueDiario()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden my-auto border border-slate-200">
-      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-sky-800 text-white sticky top-0 z-20 flex-shrink-0">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-center bg-slate-950 text-white sticky top-0 z-20 flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-boxes-packing text-amber-300 text-xl"></i>
+          <i class="fa-solid fa-boxes-packing text-sky-400 text-xl"></i>
           <div>
             <h3 class="font-bold text-base">Importar Posição de Estoque Diário (PDF)</h3>
-            <p class="text-xs text-sky-200">Cruza automaticamente os saldos do dia com todos os defensivos da tabela</p>
+            <p class="text-xs text-slate-400">Cruza automaticamente os saldos do dia com todos os defensivos da tabela</p>
           </div>
         </div>
-        <button onclick="fecharModalEstoqueDiario()" class="w-8 h-8 rounded-full bg-sky-900 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
+        <button onclick="fecharModalEstoqueDiario()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -982,7 +1065,7 @@
 
       <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 sticky bottom-0 z-20 flex-shrink-0">
         <button onclick="fecharModalEstoqueDiario()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 font-bold text-white rounded-xl transition text-xs cursor-pointer">
-          Concluir & Ver Tabela
+          Concluir &amp; Ver Tabela
         </button>
       </div>
     </div>
@@ -1037,7 +1120,6 @@
     function normalizarNomeComparacao(nome) {
       if (!nome) return '';
       let n = normalizar(nome);
-      // Remove sufixos de dosagens, formulações ou embalagens que causam duplicação
       n = n.replace(/\b(500\s*sp|500sp|15g|20l|br\s*500|ec|sc|wg|wp|sl|ew|me|fs|ce|gr|dp|od|fungicida|inseticida|acaricida|herbicida|bula|receituario|defensivo)\b/gi, ' ');
       return n.replace(/[^a-z0-9]/g, '').trim();
     }
@@ -1802,8 +1884,6 @@
       });
     }
 
-    
-    // DICIONÁRIO DE SINTOMAS PARA BUSCA INTELIGENTE DE CAMPO
     const DICIONARIO_SINTOMAS = {
       "folha furada": ["lagarta", "spodoptera", "helicoverpa", "curuquere", "traca", "vaquinha"],
       "folha comida": ["lagarta", "curuquere", "spodoptera", "vaquinha"],
@@ -1881,7 +1961,6 @@
       return faixa;
     }
 
-    // Persistência da Prescrição
     let itensPrescricao = new Set();
     try {
       const prescSalva = localStorage.getItem('agroprescreve_prescricao_ids');
@@ -1979,7 +2058,7 @@
       const alvo = document.getElementById('prescAlvo').value.trim() || 'Manejo Preventivo/Curativo';
       const obs = document.getElementById('prescObservacoes').value.trim() || 'Seguir boas práticas agrícolas.';
 
-      let texto = "*🌱 AGROPRESCREVE - RECOMENDAÇÃO TÉCNICA*\n\n";
+      let texto = "*🌱 TERRA FÉRTIL - RECOMENDAÇÃO TÉCNICA (LOJA 4)*\n\n";
       texto += `👤 *Produtor:* ${produtor}\n`;
       texto += `🌾 *Cultura:* ${cultura}\n`;
       texto += `🐛 *Alvo:* ${alvo}\n\n`;
@@ -1998,7 +2077,7 @@
 
       texto += `--------------------------------------\n`;
       texto += `⚠️ *Orientações:* ${obs}\n\n`;
-      texto += `_Emitido via AgroPrescreve Consultoria_`;
+      texto += `_Emitido via Terra Fértil • Consultoria Técnica_`;
 
       const urlZap = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texto);
       window.open(urlZap, '_blank');
@@ -2008,7 +2087,6 @@
       window.print();
     }
 
-    // Modo Escuro
     function toggleModoEscuro() {
       const body = document.body;
       body.classList.toggle('dark-mode');
@@ -2018,12 +2096,11 @@
       const btn = document.getElementById('btnModoEscuro');
       if (btn) {
         btn.innerHTML = isDark 
-          ? '<i class="fa-solid fa-sun text-amber-300"></i> <span class="hidden sm:inline">Modo Claro</span>'
-          : '<i class="fa-solid fa-moon"></i> <span class="hidden sm:inline">Modo Escuro</span>';
+          ? '<i class="fa-solid fa-sun text-amber-300"></i> <span class="hidden xl:inline">Modo Claro</span>'
+          : '<i class="fa-solid fa-moon"></i> <span class="hidden xl:inline">Modo Escuro</span>';
       }
     }
 
-    // Filtros Rápidos por Chips
     let classeRapidaAtiva = '';
     function selecionarClasseRapida(tipo) {
       classeRapidaAtiva = tipo;
@@ -2041,7 +2118,6 @@
       filtrarDados();
     }
 
-    // Calculadora de Tanque e Calda
     let produtoCalculadoraAtual = null;
     function abrirCalculadoraCalda(prodId) {
       const modal = document.getElementById('modalCalculadora');
@@ -2108,7 +2184,6 @@
       const classe = document.getElementById('filtroClasse') ? document.getElementById('filtroClasse').value : '';
       const pragaDrop = document.getElementById('filtroPragaDropdown') ? document.getElementById('filtroPragaDropdown').value : '';
 
-      // Expansão inteligente por sintomas de lavoura
       let termosEquivalentes = [q];
       if (typeof DICIONARIO_SINTOMAS !== 'undefined') {
         for (const sintoma in DICIONARIO_SINTOMAS) {
@@ -2637,7 +2712,7 @@
 
     window.pdfSessionCache = window.pdfSessionCache || new Map();
 
-        async function abrirBulaEmNovaAba(produtoIdOuNome) {
+    async function abrirBulaEmNovaAba(produtoIdOuNome) {
       const prod = produtos.find(p => (p.id && p.id === produtoIdOuNome) || p.nome === produtoIdOuNome);
       if (!prod) return;
 
@@ -2645,19 +2720,16 @@
       const queryAdapar = encodeURIComponent(`site:adapar.pr.gov.br filetype:pdf ${nomeLimpo}`);
       const linkAdapar = `https://www.google.com/search?q=${queryAdapar}`;
 
-      // 1. Se houver link externo direto cadastrado, abre imediatamente
       if (prod.linkBula && prod.linkBula.startsWith('http')) {
         window.open(prod.linkBula, '_blank');
         return;
       }
 
-      // Abre a aba imediatamente no clique para evitar bloqueio de pop-up
       const novaAba = window.open('', '_blank');
       if (novaAba) {
         novaAba.document.write('<html><body style="font-family:sans-serif;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;"><h3>Carregando bula oficial...</h3></body></html>');
       }
 
-      // 2. Busca o PDF salvo na memória ou no banco local (IndexedDB)
       let blobPDF = window.pdfSessionCache ? (window.pdfSessionCache.get(prod.id) || window.pdfSessionCache.get(prod.nome)) : null;
       if (!blobPDF && typeof obterPDFDoBanco === 'function') {
         try {
@@ -2665,7 +2737,6 @@
         } catch (e) {}
       }
 
-      // 3. Se encontrou o PDF local, converte para DataURL (Base64) para evitar o bug de tela branca "blob:null" da extensão Adobe Acrobat
       if (blobPDF) {
         const reader = new FileReader();
         reader.onload = function(e) {
@@ -2696,7 +2767,6 @@
         return;
       }
 
-      // 4. Se não há PDF físico salvo nesta máquina, direciona diretamente para a busca oficial na ADAPAR
       if (novaAba) {
         novaAba.location.href = linkAdapar;
       } else {
@@ -2811,20 +2881,17 @@
       return "Conforme bula";
     }
 
-        function extrairIAeGrupoBula(texto) {
-      // 1. Extrai a seção oficial de COMPOSIÇÃO (primeiros ~2500 caracteres ou bloco COMPOSIÇÃO até GRUPO/CONTEÚDO)
+    function extrairIAeGrupoBula(texto) {
       const blocoComposicaoMatch = texto.match(/COMPOSI[ÇC][AÃ]O\s*:([\s\S]{10,1200}?)(?:CONTE[UÚ]DO|CLASSE|GRUPO\s+QU[IÍ]MICO|TIPO\s+DE\s+FORMULA[ÇC][AÃ]O|INSTRU[ÇC][OÕ]ES)/i);
       const textoComposicao = blocoComposicaoMatch ? blocoComposicaoMatch[1] : texto.slice(0, 2200);
 
       let iasEncontrados = [];
 
-      // Padrão oficial MAPA: nome químico seguido de "(INGREDIENTE ATIVO) .......... 200,0 g/L"
       const regexParentesesMapa = /\(([A-ZÇÃÕÁÉÍÓÚÂÊÔ][A-ZÇÃÕÁÉÍÓÚÂÊÔa-zçãõáéíóúâêô0-9\s\-,+]{2,65}?)\)\s*\.{2,}/g;
       let mPar;
       while ((mPar = regexParentesesMapa.exec(textoComposicao)) !== null) {
         let candidato = mPar[1].trim();
         if (!/^(?:m\/v|m\/m|p\/v|p\/p|equivalente|is[oô]meros|mistura|outros|ingredientes|inert)/i.test(candidato) && candidato.length >= 4) {
-          // Formata em Capitalização Amigável (ex: CLORANTRANILIPROLE -> Clorantraniliprole)
           const formatado = candidato.charAt(0).toUpperCase() + candidato.slice(1).toLowerCase();
           if (!iasEncontrados.some(x => normalizar(x) === normalizar(formatado))) {
             iasEncontrados.push(formatado);
@@ -2832,7 +2899,6 @@
         }
       }
 
-      // Fallback: busca na lista conhecida APENAS dentro do bloco COMPOSIÇÃO (nunca no texto inteiro da bula!)
       if (iasEncontrados.length === 0) {
         const listaIAs = [
           "Benalaxil", "Mancozebe", "Tiofanato-metílico", "Fluazinam", "Acetamiprido",
@@ -2845,7 +2911,7 @@
           "Cloridrato de Formetanato", "Formetanato", "Lufenuron", "Tiodicarbe", "Piridabem",
           "Espinetoram", "Esfinvalerato", "Indoxacarbe", "Novaluron", "Triflumuron", "Metoxifenozida",
           "Clorfenapir", "Espirodiclofeno", "Hexitiazoxi", "Propargito", "Etoxazol", "Bifenazato",
-          "Ciproconazol", "Epoxiconazol", "Flutriafol", "Ciproconazol", "Boscalida", "Fluxapiroxade",
+          "Ciproconazol", "Epoxiconazol", "Flutriafol", "Boscalida", "Fluxapiroxade",
           "Bixafem", "Benzovindiflupir", "Clorotalonil", "Oxicloreto de cobre", "Hidróxido de cobre",
           "Enxofre", "Captana", "Folpete", "Iprodiona", "Procimidona", "Fludioxonil", "Ciprodinil",
           "Pirimetanil", "Mandipropamida", "Ciazofamida", "Ametoctradina", "Zoxamida", "Propamocarbe",
@@ -2863,7 +2929,6 @@
 
       const iaFinal = iasEncontrados.length > 0 ? iasEncontrados.join(" + ") : "Ingrediente ativo especificado em bula";
 
-      // 2. Extrai o Grupo Químico oficial (ex: "Antranilamida ou diamida antranílica") e o Código IRAC/FRAC/HRAC (ex: "Grupo 28")
       let codigoGrupo = "";
       const matchGrupo = texto.slice(0, 3500).match(/GRUPO\s+([A-Z0-9\s+]+?)\s+(INSETICIDA|FUNGICIDA|HERBICIDA|ACARICIDA)/i);
       if (matchGrupo) {
@@ -2884,9 +2949,7 @@
       const matchGQ = textoComposicao.match(/GRUPO\s+QU[IÍ]MICO\s*:([\s\S]{3,160}?)(?:TIPO\s+DE\s+FORMULA[ÇC][AÃ]O|INSTRU[ÇC][OÕ]ES|MODO\s+DE\s+A[ÇC][AÃ]O|TITULAR|$)/i);
       if (matchGQ) {
         let bruto = matchGQ[1].replace(/\s+/g, ' ').trim();
-        // Remove menções a inertes como "Argila de atapulgita: silicatos"
         bruto = bruto.replace(/Argila\s+de\s+atapulgita\s*:?\s*silicatos?/gi, '').trim();
-        // Se vier no formato "Clorantraniliprole: Antranilamida ou diamida antranílica", pega a descrição após os dois pontos
         const partesDoisPontos = bruto.split(':');
         if (partesDoisPontos.length >= 2) {
           grupoQuimicoNome = partesDoisPontos.slice(1).join(':').trim();
@@ -2903,7 +2966,7 @@
       return { ia: iaFinal, grupo: grupoFinal };
     }
 
-function extrairObjetoAgronomico(texto, nomeArquivo) {
+    function extrairObjetoAgronomico(texto, nomeArquivo) {
       let nome = "";
       const matchMarca = texto.match(/BULA\s+([A-Z0-9\s\-®]+?)(?:Registrado|COMPOSIÇÃO|Classe|MAPA)/i);
       if (matchMarca && matchMarca[1].trim().length < 50) {
@@ -3288,7 +3351,7 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.setAttribute("href", url);
-      link.setAttribute("download", "defensivos_agronomicos_v9.csv");
+      link.setAttribute("download", "defensivos_agronomicos_terrafertil.csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -3350,7 +3413,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
       if (!grid) return;
       grid.innerHTML = '';
 
-      // Garante desduplicação rigorosa na visualização do repositório
       const listaUnica = deduplicarListaProdutos(produtos);
 
       const filtrados = listaUnica.filter(p => {
@@ -3497,7 +3559,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
       reader.readAsText(file);
     }
 
-    // Suporte para Instalação como App Nativo (PWA)
     let deferredPromptApp;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -3523,11 +3584,11 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
 
     try {
       const manifestBlob = new Blob([JSON.stringify({
-        name: "AgroPrescreve • Consultoria Técnica",
+        name: "Terra Fértil • Consultoria Técnica",
         short_name: "AgroPrescreve",
         start_url: "./index.html",
         display: "standalone",
-        background_color: "#064e3b",
+        background_color: "#0b1120",
         theme_color: "#065f46",
         icons: [{
           src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>",
@@ -3541,14 +3602,11 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
       document.head.appendChild(manifestLink);
     } catch(e) {}
 
-    // =========================================================================
-    // MOTOR DE ESTOQUE DIÁRIO (IMPORTAÇÃO DE PDF & CRUZAMENTO AUTOMÁTICO)
-    // =========================================================================
     const STORAGE_KEY_ESTOQUE = 'agroprescreve_estoque_diario_v1';
     let estoqueDiarioData = {
       dataAtualizacao: null,
       nomeArquivo: '',
-      itens: [] // { nomeOriginal, chaveNormalizada, palavrasChave, quantidade, unidade, textoSaldo }
+      itens: []
     };
     let apenasEmEstoqueAtivo = false;
 
@@ -3599,7 +3657,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
         } else if (nomeProdNorm.length >= 4 && item.nomeNorm && (item.nomeNorm.includes(nomeProdNorm) || nomeProdNorm.includes(item.nomeNorm))) {
           pontos = 85;
         } else if (tokensProd.length > 0 && item.palavrasChave && item.palavrasChave.length > 0) {
-          // Compara a palavra principal (marca comercial)
           if (tokensProd[0] === item.palavrasChave[0] && tokensProd[0].length >= 4) {
             pontos = 75;
             if (tokensProd.length > 1 && item.palavrasChave.includes(tokensProd[1])) {
@@ -3794,7 +3851,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
           const page = await pdf.getPage(p);
           const textContent = await page.getTextContent();
 
-          // Agrupa itens pela coordenada vertical (Y) para reconstruir cada linha da tabela do PDF
           const linhasPorY = new Map();
           textContent.items.forEach(item => {
             const str = (item.str || '').trim();
@@ -3814,7 +3870,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
         const itensExtraidos = [];
         const nomesJaLidos = new Set();
 
-        // Padrões comuns em relatórios de estoque ERP (Agriwin, Siagri, Totvs, Senior, Sankhya, etc.)
         const regexLinhaEstoque = /^([A-Z0-9À-Ú][A-Z0-9À-Úa-zà-ú\s.\-\/®+()]{2,65}?)\s+(?:(LT|L|KG|ML|G|UN|CX|GL|BB|FR|SC|PCT)\s+)?(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:[.,]\d+)?)\s*(LT|L|KG|ML|G|UN|CX|GL|BB|FR|SC|PCT)?(?:\s|$)/i;
 
         linhasReconstruidas.forEach(linha => {
@@ -3822,12 +3877,10 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
           if (lLimpa.length < 5) return;
           if (/^(página|pagina|relatório|relatorio|data|hora|empresa|filial|depósito|deposito|código|codigo|descrição|descricao|produto|saldo|estoque|total|subtotal|saldo atual)/i.test(lLimpa)) return;
 
-          // Remove eventual código numérico inicial (ex: "001245 LANNATE BR 150,00 LT")
           const semCodigo = lLimpa.replace(/^\d{1,10}\s*[-–]?\s*/, '');
           const m = semCodigo.match(regexLinhaEstoque);
           if (m) {
             let nomeProd = m[1].trim();
-            // Remove preços ou códigos extras no final do nome
             nomeProd = nomeProd.replace(/\s+\d{1,3}(?:\.\d{3})*,\d{2}.*$/, '').trim();
             if (nomeProd.length < 3 || /^\d+$/.test(nomeProd)) return;
 
@@ -3850,7 +3903,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
           }
         });
 
-        // Fallback caso o PDF seja texto corrido sem quebra por coordenadas
         if (itensExtraidos.length === 0) {
           const textoTodo = linhasReconstruidas.join(' ');
           produtos.forEach(p => {
@@ -3903,7 +3955,6 @@ function extrairObjetoAgronomico(texto, nomeArquivo) {
     }
 
     window.onload = () => {
-      // Desduplica automaticamente qualquer repetição salva no histórico do navegador
       produtos = higienizarPragasECulturas(deduplicarListaProdutos(produtos));
       salvarNoStorage();
 
