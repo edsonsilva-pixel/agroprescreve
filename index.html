@@ -1219,7 +1219,7 @@
         const culturasParaMover = [];
 
         partes.forEach(item => {
-          const limpo = item.trim();
+          const limpo = item.trim().replace(/\s*-\s*/g, '-');
           if (!limpo) return;
           if (ehNomeDeCultura(limpo)) {
             culturasParaMover.push(limpo);
@@ -1238,6 +1238,8 @@
             }
           });
           p.cultura = cultsAtuais.join(", ");
+        } else {
+          p.alvo = alvosReais.join(", ");
         }
         return p;
       });
@@ -1345,8 +1347,15 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    // Normaliza acentos, hífens com espaços e caixa alta/baixa
     function normalizar(texto) {
-      return (texto || '').normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      return (texto || '')
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s*-\s*/g, "-")
+        .toLowerCase()
+        .trim();
     }
 
     function setQuery(termo) {
@@ -1356,11 +1365,15 @@
       } else {
         input.value = termo;
       }
-      filtrarDados();
+      executarPesquisaDebounced();
     }
 
     function limparPesquisa() {
       document.getElementById('searchInput').value = '';
+      const selectPraga = document.getElementById('filtroPragaDropdown');
+      if (selectPraga) selectPraga.selectedIndex = 0;
+      pragaSelecionadaDropdown = '';
+      atualizarBadgeAlvoAtivo();
       filtrarDados();
     }
 
@@ -1573,6 +1586,7 @@
       if (!item) return '';
       let limpo = String(item).trim();
       limpo = limpo.replace(/\s*\(.*?\)/g, '').trim();
+      limpo = limpo.replace(/\s*-\s*/g, '-');
       
       if (/tripes|tripés/i.test(limpo)) limpo = 'Tripes';
       if (/curuquere|curuquerê/i.test(limpo)) limpo = 'Curuquerê';
@@ -1679,7 +1693,7 @@
         });
 
         let listaAlvos = Array.from(setAlvos.values());
-        listaAlvos.sort((a, b) => a.localeCompare(b));
+        listaAlvos.sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
         const kpiAlvos = document.getElementById('kpi-alvos');
         if (kpiAlvos) {
@@ -1708,7 +1722,7 @@
           const vNorm = normalizar(valorProcurado);
           for (let i = 1; i < selectPraga.options.length; i++) {
             const optValNorm = normalizar(selectPraga.options[i].value);
-            if (optValNorm === vNorm || optValNorm.includes(vNorm) || vNorm.includes(optValNorm)) {
+            if (optValNorm === vNorm) {
               indexParaSelecionar = i;
               break;
             }
@@ -1747,19 +1761,22 @@
       
       const selectPraga = document.getElementById('filtroPragaDropdown');
       if (selectPraga) {
-        let encontrou = false;
+        let encontrouExato = false;
         if (val) {
           const vNorm = normalizar(val);
           for (let i = 1; i < selectPraga.options.length; i++) {
             const optValNorm = normalizar(selectPraga.options[i].value);
-            if (optValNorm === vNorm || optValNorm.includes(vNorm) || vNorm.includes(optValNorm)) {
+            // Só seleciona o item específico do dropdown se houver correspondência EXATA.
+            // Ao digitar termos genéricos como "Ácaro", mantém em "Todas as Doenças & Pragas"
+            // para retornar todos os tipos de ácaro (Ácaro-rajado, Ácaro-branco, Ácaro-vermelho, etc.).
+            if (optValNorm === vNorm) {
               selectPraga.selectedIndex = i;
-              encontrou = true;
+              encontrouExato = true;
               break;
             }
           }
         }
-        if (!encontrou) {
+        if (!encontrouExato) {
           selectPraga.selectedIndex = 0;
         }
         pragaSelecionadaDropdown = selectPraga.value;
@@ -2174,7 +2191,7 @@
       if (searchInput) {
         searchInput.value = 'IRAC Grupo 3';
       }
-      filtrarDados();
+      executarPesquisaDebounced();
     }
 
     function filtrarDados() {
@@ -2185,7 +2202,7 @@
       const pragaDrop = document.getElementById('filtroPragaDropdown') ? document.getElementById('filtroPragaDropdown').value : '';
 
       let termosEquivalentes = [q];
-      if (typeof DICIONARIO_SINTOMAS !== 'undefined') {
+      if (typeof DICIONARIO_SINTOMAS !== 'undefined' && q) {
         for (const sintoma in DICIONARIO_SINTOMAS) {
           if (q.includes(sintoma)) {
             termosEquivalentes.push(...DICIONARIO_SINTOMAS[sintoma]);
@@ -2211,9 +2228,14 @@
 
         let matchTexto = !q;
         if (q) {
-          matchTexto = termosEquivalentes.some(termo => 
-            alvoNorm.includes(termo) || nomeNorm.includes(termo) || iaNorm.includes(termo) || grupoNorm.includes(termo) || tipoNorm.includes(termo)
-          );
+          matchTexto = termosEquivalentes.some(termo => {
+            const tNorm = normalizar(termo);
+            return alvoNorm.includes(tNorm) ||
+                   nomeNorm.includes(tNorm) ||
+                   iaNorm.includes(tNorm) ||
+                   grupoNorm.includes(tNorm) ||
+                   tipoNorm.includes(tNorm);
+          });
         }
 
         const matchCultura = !cultura || normalizar(p.cultura || '').includes(normalizar(cultura));
@@ -3007,7 +3029,7 @@
       const regexBulaCientifica = /([A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-záéíóúàâêôãõç\-]+(?:\s+[a-záéíóúàâêôãõç\-]+){0,3})\s*\(([A-Z][a-z]+\s+[a-z]+(?:\s+subsp\.\s+[a-z]+)?)\)/g;
       let matchAlvo;
       while ((matchAlvo = regexBulaCientifica.exec(texto)) !== null) {
-        const nomeComum = matchAlvo[1].trim();
+        const nomeComum = matchAlvo[1].trim().replace(/\s*-\s*/g, '-');
         if (nomeComum.length > 3 && !/Ministério|Agricultura|Registro|Titular|Fabricante|Formulador|Importador|Avenida|Bairro|Distrito|Brasil/i.test(nomeComum)) {
           if (typeof ehNomeDeCultura === 'function' && ehNomeDeCultura(nomeComum)) {
           } else {
@@ -3052,7 +3074,7 @@
 
       const mapaNormalizado = new Map();
       alvosEncontrados.forEach(a => {
-        const limpo = a.trim();
+        const limpo = a.trim().replace(/\s*-\s*/g, '-');
         const norm = normalizar(limpo);
         if (!mapaNormalizado.has(norm) && limpo.length > 2) {
           mapaNormalizado.set(norm, limpo);
@@ -3152,7 +3174,7 @@
       const regexBulaCientifica = /([A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][a-záéíóúàâêôãõç\-]+(?:\s+[a-záéíóúàâêôãõç\-]+){0,3})\s*\(([A-Z][a-z]+\s+[a-z]+(?:\s+subsp\.\s+[a-z]+)?)\)/g;
       let matchAlvo;
       while ((matchAlvo = regexBulaCientifica.exec(texto)) !== null) {
-        const nomeComum = matchAlvo[1].trim();
+        const nomeComum = matchAlvo[1].trim().replace(/\s*-\s*/g, '-');
         if (nomeComum.length > 3 && !/Ministério|Agricultura|Registro|Titular|Fabricante|Formulador|Importador|Avenida|Bairro|Distrito|Brasil/i.test(nomeComum)) {
           if (typeof ehNomeDeCultura === 'function' && ehNomeDeCultura(nomeComum)) {
           } else {
@@ -3197,7 +3219,7 @@
 
       const mapaNormalizado = new Map();
       alvosEncontrados.forEach(a => {
-        const limpo = a.trim();
+        const limpo = a.trim().replace(/\s*-\s*/g, '-');
         const norm = normalizar(limpo);
         if (!mapaNormalizado.has(norm) && limpo.length > 2) {
           mapaNormalizado.set(norm, limpo);
